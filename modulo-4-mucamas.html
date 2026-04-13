@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoSuite | Módulo de Maestranza y Limpieza</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/showcase.css" />
+    <style>
+      /* CONFIGURACIÓN EXTREMA PARA MÓVIL (SIMULADOR) */
+      .mobile-wrap {
+        max-width: 420px;
+        margin: 0 auto;
+        background: #000;
+        padding: 12px;
+        border-radius: 40px;
+        border: 6px solid #333;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .mobile-screen {
+        background: #f8fafc;
+        height: 700px;
+        border-radius: 30px;
+        overflow-y: auto;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* HEADER DE MUCAMA */
+      .mucama-header {
+        padding: 20px;
+        background: var(--sidebar);
+        color: white;
+        text-align: center;
+      }
+
+      .mucama-header h3 {
+        margin: 0;
+        font-size: 1rem;
+      }
+      .mucama-header p {
+        margin: 5px 0 0;
+        font-size: 0.8rem;
+        opacity: 0.8;
+      }
+
+      /* LISTA DE HABITACIONES */
+      .room-task-list {
+        padding: 15px;
+      }
+
+      .task-card {
+        background: white;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        border: 1px solid var(--border);
+        padding: 15px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .task-priority-red {
+        border-left: 8px solid var(--red);
+      }
+      .task-priority-blue {
+        border-left: 8px solid var(--blue);
+      }
+
+      .task-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .room-number {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--sidebar);
+      }
+      .status-chip {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      /* BOTONES BIG FINGER */
+      .btn-action-huge {
+        width: 100%;
+        height: 60px;
+        border-radius: 15px;
+        font-size: 1rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      /* GRID DE MINIBAR */
+      .minibar-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .minibar-item {
+        background: #f1f5f9;
+        padding: 10px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid var(--border);
+      }
+
+      .counter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 5px;
+      }
+      .count-btn {
+        width: 35px;
+        height: 35px;
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 50%;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <header style="margin-bottom: 50px">
+        <a
+          href="index.html"
+          class="kicker"
+          style="text-decoration: none; color: var(--primary)"
+          >← ADMINISTRACIÓN</a
+        >
+        <h1 style="margin-top: 10px">
+          04. Módulo Operativo (Personal de Limpieza)
+        </h1>
+        <p class="lead">
+          App PWA diseñada para ejecución en terreno. Foco en velocidad y
+          reporte en tiempo real.
+        </p>
+      </header>
+
+      <!-- CAPTURA 4.1: LISTADO DE TRABAJO DIARIO -->
+      <section class="module-flow">
+        <div class="step-description">
+          <span class="flow-tag">HOJA DE RUTA</span>
+          <h2>4.1 Lista de Habitaciones Pendientes</h2>
+          <p>
+            La mucama ve únicamente las habitaciones asignadas para su turno. Se
+            priorizan por <strong>Tipo de Salida</strong>.
+          </p>
+        </div>
+
+        <div class="mobile-wrap">
+          <div class="mobile-screen">
+            <div class="mucama-header">
+              <p>Turno Mañana</p>
+              <h3>HOLA, MARIA ROSA</h3>
+            </div>
+
+            <div class="room-task-list">
+              <!-- Habitación de Salida (URGENTE) -->
+              <div class="task-card task-priority-red">
+                <div class="task-meta">
+                  <span class="room-number">HAB. 104</span>
+                  <span
+                    class="status-chip"
+                    style="background: #fee2e2; color: #b91c1c"
+                    >SALIDA (Check-out)</span
+                  >
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted)">
+                  Próximo huésped entra a las 14:00hs. Necesita limpieza
+                  profunda.
+                </p>
+                <button class="btn primary btn-action-huge">▶ COMENZAR</button>
+              </div>
+
+              <!-- Habitación de Repaso -->
+              <div class="task-card task-priority-blue">
+                <div class="task-meta">
+                  <span class="room-number">HAB. 102</span>
+                  <span
+                    class="status-chip"
+                    style="background: #dbeafe; color: #1e40af"
+                    >REPASO (In-house)</span
+                  >
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted)">
+                  Huésped continúa estadía. Reponer toallas y café.
+                </p>
+                <button
+                  class="btn ghost btn-action-huge"
+                  style="border: 2px solid var(--border)"
+                >
+                  PROVISORIO
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPTURA 4.2: REPORTE DE CONSUMOS Y ROTURAS -->
+      <section class="module-flow" style="margin-top: 100px">
+        <div class="step-description">
+          <span class="flow-tag">EN LA CABAÑA</span>
+          <h2>4.2 Acciones dentro de la Unidad</h2>
+          <p>
+            Una vez dentro de la habitación, la mucama puede reportar cargos al
+            frigobar o averías detectadas al instante.
+          </p>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+          "
+        >
+          <!-- SUB-FLUJO A: FRIGOBAR -->
+          <div class="mobile-wrap">
+            <div class="mobile-screen" style="padding: 20px">
+              <h3 style="margin-top: 0">🍺 Reposición Frigobar</h3>
+              <p style="font-size: 0.8rem">
+                Marcar lo que consumió el pasajero:
+              </p>
+
+              <div class="minibar-grid">
+                <div class="minibar-item">
+                  <div style="font-size: 0.7rem; font-weight: bold">
+                    AGUA MINERAL
+                  </div>
+                  <div class="counter">
+                    <button class="count-btn">-</button>
+                    <strong>2</strong>
+                    <button class="count-btn">+</button>
+                  </div>
+                </div>
+                <div class="minibar-item">
+                  <div style="font-size: 0.7rem; font-weight: bold">
+                    CERVEZA 473ml
+                  </div>
+                  <div class="counter">
+                    <button class="count-btn">-</button>
+                    <strong>1</strong>
+                    <button class="count-btn">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                class="btn primary btn-action-huge"
+                style="margin-top: 30px; background: var(--primary)"
+              >
+                CARGAR A LA HABITACIÓN
+              </button>
+            </div>
+          </div>
+
+          <!-- SUB-FLUJO B: ROTURA -->
+          <div class="mobile-wrap">
+            <div class="mobile-screen" style="padding: 20px">
+              <h3 style="margin-top: 0; color: var(--red)">
+                🔧 Reportar Avería
+              </h3>
+              <p style="font-size: 0.8rem">
+                Envía un aviso directo al mantenimiento del hotel:
+              </p>
+
+              <div
+                style="
+                  width: 100%;
+                  height: 150px;
+                  background: #e2e8f0;
+                  border-radius: 15px;
+                  border: 2px dashed #94a3b8;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  margin: 15px 0;
+                "
+              >
+                <span style="font-size: 2rem">📸</span>
+                <span style="font-size: 0.7rem; font-weight: bold"
+                  >TOCÁ PARA SACAR FOTO</span
+                >
+              </div>
+
+              <select class="input" style="margin-bottom: 15px">
+                <option>Tipo de problema...</option>
+                <option>Plomería / Pérdida</option>
+                <option>Lámpara quemada</option>
+                <option>Wifi / TV No funciona</option>
+              </select>
+
+              <button
+                class="btn primary btn-action-huge"
+                style="background: var(--red)"
+              >
+                ENVIAR ALERTA URGENTE
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4.3: ÉXITO DEL PM -->
+      <section
+        class="module-flow"
+        style="margin-top: 100px; margin-bottom: 100px"
+      >
+        <div class="step-description" style="border-left-color: var(--accent)">
+          <h2>💡 Defensa de Negocio: La "Fuga de Frigobar"</h2>
+          <p>
+            En las cabañas es común que el huésped entregue la llave y se vaya
+            rápido. Cuando la mucama llega 30 minutos después, nota que consumió
+            3 bebidas que nunca se cobraron.
+          </p>
+          <div class="mock-context">
+            <strong>Solución TodoSuite:</strong> Con el "Botón Minibar" en el
+            móvil de la mucama, el cargo impacta en el
+            <strong>Saldo del Pasajero</strong> ANTES de que él termine de
+            saludar en recepción. <br />
+            <strong>Ahorro Estimado:</strong> Un hotel de 20 habitaciones
+            recupera entre $40.000 y $60.000 ARS al mes solo detectando estos
+            olvidos.
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

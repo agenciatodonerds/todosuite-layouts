@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoSuite | Master Project Documentation</title>
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/showcase.css" />
+    <style>
+      /* Estilos específicos para la navegación de archivos */
+      .grid-menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .module-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        outline: none;
+      }
+
+      .module-card {
+        background: white;
+        padding: 30px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        height: 100%;
+      }
+
+      .module-card:hover,
+      .module-link:focus .module-card {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: 0 15px 40px rgba(26, 47, 42, 0.1);
+      }
+
+      .module-link:focus .module-card {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .status-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 0.65rem;
+        font-weight: 800;
+        padding: 4px 8px;
+        border-radius: 4px;
+        text-transform: uppercase;
+      }
+
+      .status-ready {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .status-draft {
+        background: #fef9c3;
+        color: #854d0e;
+      }
+
+      .module-card h2 {
+        margin: 0 0 10px 0;
+        font-size: 1.25rem;
+        color: var(--sidebar);
+      }
+
+      .module-card p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .action-text {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      footer {
+        margin-top: 80px;
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <header style="margin-bottom: 40px">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+          "
+        >
+          <div>
+            <span class="flow-tag" style="margin-bottom: 10px"
+              >TODO NERDS | AGENCY</span
+            >
+            <h1>TodoSuite Core V1</h1>
+            <p class="lead">
+              Documentación Técnica Operativa para el equipo de Ingeniería y
+              Ventas.
+            </p>
+          </div>
+          <div
+            style="
+              text-align: right;
+              font-size: 0.8rem;
+              color: var(--text-muted);
+            "
+          >
+            Proyecto: <strong>HOTELIA-2026</strong><br />
+            Ult. actualización: <strong>Abril, 2026</strong>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <nav class="grid-menu" aria-label="Módulos del Sistema">
+          <!-- MÓDULO 0: DASHBOARD -->
+          <a
+            href="#"
+            class="module-link"
+            aria-label="Módulo 0: Dashboard Gerencial"
+          >
+            <article class="module-card">
+              <span class="status-badge status-draft">Próximamente</span>
+              <h2>00. Dashboard & BI</h2>
+              <p>
+                Vista general del negocio, estadísticas de ocupación, reporte de
+                caja diario y gráficos de rentabilidad.
+              </p>
+              <span class="action-text">En revisión técnica →</span>
+            </article>
+          </a>
+
+          <!-- MÓDULO 1: LA GRILLA -->
+          <a
+            href="modulo-1-grilla.html"
+            class="module-link"
+            aria-label="Módulo 1: La Grilla Operativa"
+          >
+            <article class="module-card">
+              <span class="status-badge status-ready">Listo</span>
+              <h2>01. La Grilla (The Grid)</h2>
+              <p>
+                Gestión de disponibilidad interactiva, Drag & Drop, movimientos
+                de habitación y bloques de mantenimiento.
+              </p>
+              <span class="action-text">Ver detalle funcional →</span>
+            </article>
+          </a>
+
+          <!-- MÓDULO 2: CRM & LANDING -->
+          <a
+            href="modulo-2-landing.html"
+            class="module-link"
+            aria-label="Módulo 2: Preventa y CRM"
+          >
+            <article class="module-card">
+              <span class="status-badge status-ready">Listo</span>
+              <h2>02. Ventas & Landing</h2>
+              <p>
+                Smart Landing propia del hotel, sistema de captación de reserva
+                directa y CRM para huéspedes VIP o Blacklist.
+              </p>
+              <span class="action-text">Ver flujo de cliente →</span>
+            </article>
+          </a>
+
+          <!-- MÓDULO 3: TESORERIA -->
+          <a
+            href="modulo-3-tesoreria.html"
+            class="module-link"
+            aria-label="Módulo 3: Finanzas y Tesorería"
+          >
+            <article class="module-card">
+              <span class="status-badge status-ready">Listo</span>
+              <h2>03. Tesorería & Caja</h2>
+              <p>
+                Bóveda multimoneda real, arqueo ciego para recepcionistas y
+                registro de saldos mixtos con snapshot de dólar.
+              </p>
+              <span class="action-text">Ver operativa financiera →</span>
+            </article>
+          </a>
+
+          <!-- MÓDULO 4: MAESTRANZA -->
+          <a
+            href="modulo-4-mucamas.html"
+            class="module-link"
+            aria-label="Módulo 4: Personal de campo"
+          >
+            <article class="module-card">
+              <span class="status-badge status-ready">Listo</span>
+              <h2>04. Limpieza (Campo)</h2>
+              <p>
+                App PWA para mucamas: semáforo de limpieza, reposición de
+                minibar al instante y fotos de averías en piso.
+              </p>
+              <span class="action-text">Ver interfaz móvil →</span>
+            </article>
+          </a>
+        </nav>
+      </main>
+
+      <section
+        class="step-description"
+        style="
+          margin-top: 80px;
+          background: var(--sidebar);
+          color: white;
+          border: none;
+        "
+      >
+        <h2 style="color: var(--accent); margin-bottom: 20px">
+          Protocolo de Desarrollo para Cati y Eve
+        </h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+          "
+        >
+          <ul style="padding-left: 20px; font-size: 0.9rem; color: #cbd5e1">
+            <li style="margin-bottom: 10px">
+              <strong>Front-end:</strong> Todos los colores deben leerse de
+              `css/tokens.css`. No usar HEX aislados.
+            </li>
+            <li style="margin-bottom: 10px">
+              <strong>API (Back):</strong> El `organization_id` debe ser un
+              filtro inyectado automáticamente en cada consulta PostgreSQL
+              (Soberanía de Datos).
+            </li>
+          </ul>
+          <ul style="padding-left: 20px; font-size: 0.9rem; color: #cbd5e1">
+            <li style="margin-bottom: 10px">
+              <strong>Offline:</strong> Las mutaciones del Módulo 4 deben ser
+              optimistas; el usuario ve el éxito antes de que impacte en DB.
+            </li>
+            <li style="margin-bottom: 10px">
+              <strong>Testing (Eva):</strong> Cada click debe poder ejecutarse
+              mediante atajos de teclado (Keyboard accessible).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <p>
+            &copy; 2026 TodoNerds - Proyecto Confidential "TodoSuite". Todos los
+            derechos reservados.
+          </p>
+          <div>
+            <button
+              class="btn ghost"
+              style="
+                padding: 5px 15px;
+                font-size: 0.7rem;
+                border-color: var(--border);
+              "
+            >
+              DESCARGAR REPORTES
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

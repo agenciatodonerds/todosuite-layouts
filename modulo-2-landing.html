@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TodoSuite | Smart Landing - Experiencia del Huésped</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/showcase.css" />
+    <style>
+      /* ESTILOS DE LUJO PARA LA LANDING (FUERA DEL DASHBOARD) */
+      .landing-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: #fff;
+        overflow: hidden;
+      }
+
+      .hero-luxury {
+        height: 600px;
+        background:
+          linear-gradient(rgba(26, 47, 42, 0.4), rgba(26, 47, 42, 0.6)),
+          url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1470")
+            no-repeat center/cover;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-align: center;
+        border-radius: 0 0 40px 40px;
+      }
+
+      .hero-luxury h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 4.5rem;
+        margin: 0;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .hero-luxury p {
+        font-size: 1.3rem;
+        margin-top: 10px;
+        font-weight: 300;
+        opacity: 0.9;
+      }
+
+      /* BARRA DE RESERVA FLOTANTE */
+      .booking-search-bar {
+        background: white;
+        border-radius: 99px;
+        padding: 12px 15px;
+        margin-top: -50px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        width: 90%;
+        max-width: 900px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 150px auto;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .search-field {
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--border);
+        padding-left: 20px;
+      }
+      .search-field label {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--primary);
+      }
+      .search-field span {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* GRILLA DE CATEGORIAS (UNIDADES) */
+      .category-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition: transform 0.3s;
+        box-shadow: var(--shadow);
+      }
+      .category-card:hover {
+        transform: translateY(-5px);
+      }
+      .card-img {
+        height: 240px;
+        background-size: cover;
+        position: relative;
+      }
+      .capacity-pill {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+      }
+
+      /* FORMULARIO STEP-BY-STEP */
+      .solicitud-box {
+        max-width: 700px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        border: 2px solid var(--primary);
+      }
+
+      /* WHATSAPP CTA STYLES */
+      .wa-float {
+        position: fixed;
+        bottom: 40px;
+        right: 40px;
+        background: #25d366;
+        color: white;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        font-size: 1.5rem;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-wrapper">
+      <header style="margin-bottom: 40px">
+        <a
+          href="index.html"
+          class="kicker"
+          style="text-decoration: none; color: var(--primary)"
+          >← ADMINISTRACIÓN</a
+        >
+        <h1>Módulo 2: Smart Landing y Preventa Directa</h1>
+        <p class="lead">
+          Vista desde los ojos del cliente del complejo. Orientado 100% a la
+          conversión móvil.
+        </p>
+      </header>
+
+      <!-- SECCIÓN 2.1: EL ESCAPARATE PRINCIPAL -->
+      <section class="module-flow">
+        <div class="step-description">
+          <span class="flow-tag">HOME DE LANDING</span>
+          <h2>2.1 Impacto Inicial (El Hotel "Llevallín en mano")</h2>
+          <p>
+            Cuando Mica activa un hotel en <strong>TodoSuite</strong>, el
+            sistema le genera esta URL profesional al instante. Se integra con
+            sus fotos de Cloudinary.
+          </p>
+        </div>
+
+        <div
+          class="landing-container"
+          style="border: 4px solid var(--sidebar); border-radius: 30px"
+        >
+          <div class="hero-luxury">
+            <h4
+              style="
+                letter-spacing: 0.4em;
+                text-transform: uppercase;
+                font-size: 0.8rem;
+                margin-bottom: 20px;
+              "
+            >
+              Bienvenidos a
+            </h4>
+            <h1>Villa del Bosque</h1>
+            <p>Tu descanso a orillas del Lago San Roque</p>
+          </div>
+
+          <div
+            style="display: flex; justify-content: center; position: relative"
+          >
+            <div class="booking-search-bar">
+              <div class="search-field">
+                <label>Fecha de estadía</label>
+                <span>15 Mayo — 22 Mayo</span>
+              </div>
+              <div class="search-field">
+                <label>Viajeros</label>
+                <span>2 Adultos, 1 Niñu</span>
+              </div>
+              <div class="search-field" style="border: none">
+                <label>Alojamiento</label>
+                <span>Cabañas (VIP)</span>
+              </div>
+              <div
+                class="btn wa-green"
+                style="
+                  background: #25d366;
+                  color: white;
+                  border-radius: 40px;
+                  padding: 0 30px;
+                  font-weight: 800;
+                  cursor: pointer;
+                "
+              >
+                ¿HAY LUGAR? 📲
+              </div>
+            </div>
+          </div>
+
+          <!-- BENTO GRID DE UNIDADES DISPONIBLES -->
+          <div
+            style="
+              padding: 100px 50px 60px 50px;
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 30px;
+            "
+          >
+            <div class="category-card">
+              <div
+                class="card-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=600&quot;);
+                "
+              >
+                <span class="capacity-pill">Máx: 4 Personas</span>
+              </div>
+              <div style="padding: 20px">
+                <h3 style="margin: 0; color: var(--sidebar)">
+                  Cabaña Los Pinos (Master)
+                </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">
+                  Desde $65.000 la noche. WiFi, Hidromasaje y Parrilla privada.
+                </p>
+                <div
+                  class="btn primary"
+                  style="width: 100%; margin-top: 15px; border-radius: 50px"
+                >
+                  Solicitar Presupuesto Directo
+                </div>
+              </div>
+            </div>
+            <div class="category-card">
+              <div
+                class="card-img"
+                style="
+                  background-image: url(&quot;https://images.unsplash.com/photo-1601056639343-f14d872147d3?q=80&w=600&quot;);
+                "
+              >
+                <span class="capacity-pill">Máx: 2 Personas</span>
+              </div>
+              <div style="padding: 20px">
+                <h3 style="margin: 0; color: var(--sidebar)">
+                  Monoambiente (Studio)
+                </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">
+                  Desde $35.000 la noche. Equipado Full con aire frío/calor.
+                </p>
+                <div
+                  class="btn primary"
+                  style="width: 100%; margin-top: 15px; border-radius: 50px"
+                >
+                  Solicitar Presupuesto Directo
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2.2: EL FORMULARIO DE CONSULTA TÁCTICA -->
+      <section
+        class="module-flow"
+        style="margin-top: 100px; padding: 80px 20px; background: #fafafa"
+      >
+        <div class="step-description">
+          <span class="flow-tag">EL EMBUDO</span>
+          <h2>2.2 El Proceso de Solicitud (Conversacional)</h2>
+          <p>
+            A diferencia de Booking, nosotros no pedimos la tarjeta al inicio.
+            Capturamos los datos y generamos el link para que el hotelero cierre
+            por WhatsApp.
+          </p>
+        </div>
+
+        <div class="solicitud-box">
+          <div style="text-align: center; margin-bottom: 30px">
+            <div
+              style="
+                width: 60px;
+                height: 5px;
+                background: var(--primary);
+                margin: 0 auto 10px auto;
+              "
+            ></div>
+            <h3>Ya casi terminás...</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted)">
+              Estamos verificando disponibilidad para el 15/05/2026
+            </p>
+          </div>
+
+          <div style="display: grid; gap: 15px">
+            <div style="display: flex; gap: 10px">
+              <input type="text" class="input" placeholder="Nombre Completo" />
+              <input type="text" class="input" placeholder="Celular (+54...)" />
+            </div>
+            <textarea
+              class="input"
+              placeholder="Comentarios especiales (Traes mascota, horario de llegada...)"
+              style="height: 100px; padding-top: 15px"
+            ></textarea>
+
+            <div
+              style="
+                background: rgba(109, 143, 127, 0.05);
+                padding: 20px;
+                border-radius: 15px;
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+              "
+            >
+              <span style="font-size: 1.2rem">💡</span>
+              <p style="font-size: 0.8rem; margin: 0; color: var(--green-deep)">
+                Al solicitar esta reserva estás tratando
+                <strong>Directamente</strong> con el complejo. Sin comisiones
+                fantasmas ni tarifas ocultas de intermediarios.
+              </p>
+            </div>
+
+            <button
+              class="btn wa-green"
+              style="
+                background: #25d366;
+                color: white;
+                height: 60px;
+                border-radius: 12px;
+                font-size: 1.1rem;
+                font-weight: 800;
+              "
+            >
+              ENVIAR SOLICITUD POR WHATSAPP ✅
+            </button>
+            <p style="text-align: center; font-size: 0.7rem; color: #a1a1aa">
+              Recibirás un link con el presupuesto detallado para señar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2.3: PRESUPUESTO PERSONALIZADO (PÁGINA FINAL) -->
+      <section
+        class="module-flow"
+        style="margin-top: 100px; margin-bottom: 150px"
+      >
+        <div class="step-description">
+          <span class="flow-tag">LA VENTA SE CERRÓ</span>
+          <h2>2.3 Recibo Web de Presupuesto (Directo a Cobro)</h2>
+          <p>
+            Esta es la página que el huésped recibe cuando hace clic en el
+            WhatsApp. Aquí es donde elige <strong>Cómo pagar la seña</strong>.
+          </p>
+        </div>
+
+        <div
+          class="app-simulator"
+          style="
+            background: #eef1ef;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+          "
+        >
+          <!-- EL RECIBO TIPO TICKER ELEGANTE -->
+          <div
+            style="
+              background: white;
+              width: 450px;
+              padding: 40px;
+              border-radius: 8px;
+              position: relative;
+              border-bottom: 10px solid #ddd;
+              box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            "
+          >
+            <div
+              style="
+                text-align: center;
+                border-bottom: 1px dashed #ddd;
+                padding-bottom: 20px;
+                margin-bottom: 20px;
+              "
+            >
+              <h2
+                style="
+                  font-family: &quot;Playfair Display&quot;;
+                  margin: 0;
+                  font-size: 1.8rem;
+                "
+              >
+                Resumen de Estadía
+              </h2>
+              <small style="color: var(--primary)">#ORDEN-88540</small>
+            </div>
+
+            <div style="font-size: 0.9rem; display: grid; gap: 8px">
+              <div style="display: flex; justify-content: space-between">
+                <span>Noches:</span> <strong>5</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between">
+                <span>Pasajeros:</span> <strong>4 Pax</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between">
+                <span>Alojamiento:</span> <strong>Suite Superior</strong>
+              </div>
+            </div>
+
+            <div
+              style="
+                margin: 20px 0;
+                background: var(--bg);
+                padding: 15px;
+                border-radius: 10px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  font-size: 1.4rem;
+                  font-weight: 800;
+                  color: var(--sidebar);
+                "
+              >
+                <span>Total Estimado:</span> <span>$142.500</span>
+              </div>
+            </div>
+
+            <div
+              style="
+                padding: 20px;
+                border: 2px solid var(--accent);
+                border-radius: 12px;
+                margin-bottom: 20px;
+              "
+            >
+              <strong
+                style="color: var(--accent); display: block; margin-bottom: 5px"
+                >💸 SEÑA REQUERIDA (50%)</strong
+              >
+              <div
+                style="
+                  font-size: 1.5rem;
+                  font-weight: 800;
+                  color: var(--accent);
+                "
+              >
+                $ 71.250
+              </div>
+            </div>
+
+            <button class="btn primary" style="width: 100%; height: 50px">
+              CONTINUAR CON EL PAGO
+            </button>
+            <p
+              style="
+                text-align: center;
+                font-size: 0.75rem;
+                margin-top: 15px;
+                color: var(--text-muted);
+              "
+            >
+              Transferencia Bancaria o Link de Pago
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="#" class="wa-float">WP</a>
+  </body>
+</html>
